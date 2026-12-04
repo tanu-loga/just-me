@@ -1619,3 +1619,54 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 900
+
+
+#-----------------------------------------------------------------------------------------------------------------------------------------------------
+#fake name display n stuff for the name thing
+
+init python:
+    def on_name_changed(new_value):
+        store.typed_name = new_value
+        store.keystroke += 1
+
+screen name_thing():
+    modal True
+    frame:
+        xalign 0.5
+        yalign 0.5
+        padding(40, 30)
+        xsize 500
+        vbox:
+            spacing 15
+            text "whats your name? " size 28
+            frame:
+                background "#dde2f1ef"
+                padding (15, 10)
+                xfill True
+                input:
+                    default ""
+                    length 20
+                    changed on_name_changed
+                    action Return(True)
+    if typed_name != "":
+        timer 0.8 id ("idle_" + str(keystroke)) action Return(True)
+
+screen fake_name(current_text="", show_cursor=True):
+    modal True
+    frame:
+        xalign 0.5
+        yalign 0.5
+        padding(40, 30)
+        xsize 500
+        vbox:
+            spacing 15
+            text "whats your name? " size 28
+            frame:
+                background "#dde2f1ef"
+                padding (15, 10)
+                xfill True
+                hbox:
+                    text "[current_text]" size 32 color "#3b3636ff"
+                    if show_cursor:
+                        text "|" size 32 color "#88ccff"
+                        
