@@ -1634,7 +1634,7 @@ screen name_thing():
     frame:
         xalign 0.5
         yalign 0.5
-        padding(40, 30)
+        padding (40, 30)
         xsize 500
         vbox:
             spacing 15
@@ -1646,17 +1646,46 @@ screen name_thing():
                 input:
                     default ""
                     length 20
+                    color "#3b3636ff"
                     changed on_name_changed
                     action Return(True)
+
     if typed_name != "":
         timer 0.8 id ("idle_" + str(keystroke)) action Return(True)
 
-screen fake_name(current_text="", show_cursor=True):
+screen fake_name():
     modal True
+
+    default phase = "wait_start"
+    default current_text = typed_name
+    default target_name = "Ren"
+    default char_index = 0
+
+    # Step 1: Brief pause before erasing
+    if phase == "wait_start":
+        timer 0.4 action SetScreenVariable("phase", "erasing")
+
+    # Step 2: Backspace one character every 0.1s
+    elif phase == "erasing":
+        if len(current_text) > 0:
+            timer 0.1 repeat True action SetScreenVariable("current_text", current_text[:-1])
+        else:
+            timer 0.3 action SetScreenVariable("phase", "typing")
+
+    # Step 3: Type "Ren" one character every 0.15s
+    elif phase == "typing":
+        if char_index < len(target_name):
+            timer 0.15 repeat True action [
+                SetScreenVariable("current_text", current_text + target_name[char_index]),
+                SetScreenVariable("char_index", char_index + 1)
+            ]
+        else:
+            timer 0.8 action Return(target_name)
+
     frame:
         xalign 0.5
         yalign 0.5
-        padding(40, 30)
+        padding (40, 30)
         xsize 500
         vbox:
             spacing 15
@@ -1667,6 +1696,4 @@ screen fake_name(current_text="", show_cursor=True):
                 xfill True
                 hbox:
                     text "[current_text]" size 32 color "#3b3636ff"
-                    if show_cursor:
-                        text "|" size 32 color "#88ccff"
-                        
+                    text "|" size 32 color "#88ccff"
