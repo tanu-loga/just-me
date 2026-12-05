@@ -1,0 +1,20 @@
+{
+    "start_4151a038": {
+        "area": [
+            1280,
+            45,
+            560,
+            315
+        ],
+        "clear_retain": true,
+        "properties": "bottom_left"
+    },
+    "start_8619f24e": {
+        "area": [
+            880,
+            225,
+            160,
+            180
+        ]
+    }
+}
