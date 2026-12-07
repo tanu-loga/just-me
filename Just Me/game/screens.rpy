@@ -1696,4 +1696,4 @@ screen fake_name():
                 xfill True
                 hbox:
                     text "[current_text]" size 32 color "#3b3636ff"
-                    text "|" size 32 color "#88ccff"
+                    text "|" size 32 color "#27292b"

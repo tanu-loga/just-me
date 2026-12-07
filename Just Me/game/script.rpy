@@ -18,10 +18,19 @@ label start:
 
     #jump test_nvl
 
-    e "hi!"
-    #you "I didnt type my own name... why [player_name]..?"
-    you "hello!"
-    you "who are you?"
+    you "hi!"
+    e "where am i??"
+    you "you can consider this as a safe place! nobody can overhear you or harm you here."
+    e "who are you?? why am i here?"
+    you "i can be whoever you like, maybe you can consider me as peer or a long time friend"
+    you "your here because you willed too"
+    menu:
+        "do you want to exit?":
+            you "would you like to exit this space?"
+            e "{fast}{shader=jitter:u__jitter=2.0, 4.0}yes please lead me out of here{/shader}{w=0.15}{nw}"
+            e "no, tell me more about this place"
+        "dont worry!":
+            you "dont worry, your here to exit as a new you!"
     e "Im Jean, how about you?"
     $ e = "Jean"
     menu:
@@ -35,7 +44,11 @@ label start:
     call get_scared_name
     you "I didnt choose my own name... why [player_name]..?"
     you "..."
-    
+    you "anyways"
+    you "what are you in for! we can talk about anything we like!"
+    e "i dont know really. i got told to be in this space... and that it will take away all my problems"
+    e "tell me, do you know that what you know isnt reality?"
+
 
 
 
