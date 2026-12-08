@@ -27,7 +27,7 @@ label start:
     menu:
         "do you want to exit?":
             you "would you like to exit this space?"
-            e "{fast}{shader=jitter:u__jitter=2.0, 4.0}yes please lead me out of here{/shader}{w=0.15}{nw}"
+            e "{fast}{glitch=59.94} yes please lead me out of here {/glitch}{w=0.15}{nw}"
             e "no, tell me more about this place"
         "dont worry!":
             you "dont worry, your here to exit as a new you!"
